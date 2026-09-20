@@ -1,39 +1,20 @@
-# Cloudflare Workflows Starter Template
+# HereLiesAz Repository Starter
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/workflows-starter-template)
+General-purpose starter for new HereLiesAz repositories.
 
-<!-- dash-content-start -->
+This template deliberately contains **no executable GitHub Actions implementation**. Repository automation is selected from the central `HereLiesAz/workflows` catalog.
 
-A real-time, interactive demonstration of [Cloudflare Workflows](https://developers.cloudflare.com/workflows) with live updates via WebSockets and Durable Objects. This template showcases durable multi-step workflows with time-based delays, event-driven pauses, and real-time status visualization.
+## Start here
 
-<!-- dash-content-end -->
+1. Rename/update the repository metadata and this README.
+2. Choose automation in `.github/workflow-request.yml`.
+3. Reuse existing central workflows and secrets whenever possible.
+4. If a capability is missing, submit a generalized workflow to `HereLiesAz/workflows`; do not create a one-off local implementation.
+5. Keep `version.properties` as the canonical project version state unless the repository has an established compatible version contract.
 
-![Cloudflare Workflows Starter Template](assets/template-screenshot.png)
+For framework-specific projects, prefer one of the dedicated templates:
 
-## Getting Started
-
-### Installation
-
-```bash
-npm install
-```
-
-### Development
-
-```bash
-npm run dev
-```
-
-Visit `http://localhost:5173` to see the interactive demo.
-
-### Deployment
-
-```bash
-npm run deploy
-```
-
-## Learn More
-
-- [Cloudflare Workflows Documentation](https://developers.cloudflare.com/workflows)
-- [Durable Objects Documentation](https://developers.cloudflare.com/durable-objects)
-- [Workers Documentation](https://developers.cloudflare.com/workers)
+- `HereLiesAz/android-app-template`
+- `HereLiesAz/compose-multiplatform-template`
+- `HereLiesAz/react-app-template`
+- `HereLiesAz/gradle-library-template`
