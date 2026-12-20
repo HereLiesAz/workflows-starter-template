@@ -1,42 +1,48 @@
 # CENTRAL WORKFLOW MENU / REQUEST
 #
-# Do not implement a new workflow under .github/workflows here.
-# New implementations are submitted to HereLiesAz/workflows.
+# This file belongs at .github/workflow-request.yml in a target repository.
+# It is documentation/request metadata, not executable GitHub Actions.
 #
-# A submitted implementation MUST:
-#   1. be repository-agnostic;
-#   2. parameterize repository-specific names, paths, branches, packages and releases;
-#   3. reuse existing secrets when possible;
-#   4. declare every new required secret by exact name and plain-language purpose.
+# POLICY
+# - Ordinary CI runs locally; use HereLiesAz/workflows/.github/actions/ci-report@main
+#   with id-token: write for optional explicit reporting. New non-CI workflows require review.
+# - Requests do not admit a workflow or select an executor. Signed webhooks are routed
+#   by the Worker; reviewed CodeQL may use secondary overflow. Never copy controller secrets.
+# - New implementations are submitted to HereLiesAz/workflows first.
+# - New implementations must be repository-agnostic.
+# - Reuse an existing secret from policy/workflow-policy.json whenever possible.
+# - If a new secret is unavoidable, declare its exact name and plain-language purpose.
 #
-# AVAILABLE GENERAL WORKFLOWS
-#   ci-validation              build/test/validation
+# GENERAL
+#   ci-validation              target-local build/test/validation (request metadata only)
 #   codeql-scan               CodeQL security scan
 #   issue-summary             issue summarization
-#   jules-dispatch            Jules request dispatch
-#   jules-glee                Jules PR Glee audit
-#   jules-auto-assign         Jules issue assignment
+#   jules-glee                Keyless PR Glee audit
 #   context-backup            repository context backup
 #   clear-cache               cache cleanup
+#   workflow-hygiene-audit    report legacy, disabled, deleted and duplicate workflows (read-only)
+#   research-corpus-acquisition manually run a bounded, repository-provided data-acquisition script; uploads derived data only
 #
-# AVAILABLE ANDROID WORKFLOWS
+# ANDROID
 #   android-dependency-update managed Android native dependency refresh
 #   android-github-release    build/sign APK and publish GitHub release
 #   android-play-release      build/sign AAB and publish to Google Play
 #
-# AVAILABLE RELEASE / PACKAGE WORKFLOWS
+# RELEASES / PACKAGES
 #   artifact-github-release   publish existing artifacts to GitHub Releases
 #   multi-platform-app-release build/release a multi-platform application
 #   desktop-package           native desktop packaging
 #   maven-package-publish     Maven/GitHub Packages/JitPack-oriented publishing
 #   node-package-publish      Node package publishing
+#   python-package-publish    Python package publishing to PyPI (trusted publishing)
 #   azp-model-release         managed model asset release
 #   azp-sign-release          release signing
 #
-# AVAILABLE DEPLOYMENT WORKFLOWS
+# DEPLOYMENT
 #   website-sftp-deploy       build/deploy website over SFTP
+#   github-pages-deploy       build a static site and publish it to the repository's own GitHub Pages
+#   cloudflare-worker-deploy  test and deploy a Cloudflare Worker with Wrangler
 #
-# List catalog workflows this repository should use.
 requested: []
 
 # If the needed capability is absent from the menu, describe the GENERAL workflow

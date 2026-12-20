@@ -1,6 +1,6 @@
 # Workflow policy
 
-Automation for HereLiesAz repositories is centralized in `HereLiesAz/workflows`.
+Central automation is governed by [HereLiesAz/workflows policy](https://github.com/HereLiesAz/workflows/blob/main/docs/WORKFLOW_POLICY.md). Ordinary CI runs locally so testing is independent of controller availability.
 
 ## Rules
 
@@ -13,6 +13,6 @@ Automation for HereLiesAz repositories is centralized in `HereLiesAz/workflows`.
   - what system/API it authenticates to;
   - what operation the workflow needs it for.
 - A missing required secret must fail explicitly with its name and purpose.
-- Generated target repositories should contain only controller-managed proxies, not copied central implementations.
+- Target repositories keep controller-managed hand-off trackers, local CI and explicitly admitted local workflows, not copied central implementations or dispatch proxies. The signed Worker routes admitted work; reviewed CodeQL may use the dedicated secondary executor. Releases stay primary; never copy controller secrets to the secondary. Inspect origin outcome badges and Worker progress rather than polling or scheduling reporting workflows.
 
 See `.github/workflow-request.yml` for the current menu and request shape.
